@@ -36,7 +36,8 @@ make contrast   scripts/audit_contrast.mjs→ WCAG AA text contrast on the built
 
 **Windows** (patch 1.0.85750 ran there): no `make`/`rsync` in Git Bash. Mirror
 `<Steam>/steamapps/common/Old World/Reference/{XML,Source,Graphics}` with `robocopy /MIR`,
-write `data/patch.json` from `appmanifest_597180.acf` by hand, and run each `$(PYTHON)`
+write `data/patch.json` from `appmanifest_597180.acf` by hand (first copy
+`reference/Source` to `reference/Source.prev` with a `BUILD` file, as the script does), and run each `$(PYTHON)`
 line of a Makefile target with `~/.venvs/owreference/Scripts/python.exe`, stdin closed
 (`</dev/null`) and `PYTHONUTF8=1` (the default cp1252 codec breaks bare `read_text()`).
 `extract_art.py` finds `OldWorld_Data/`. Set `git config core.fileMode false` (the Mac
@@ -461,8 +462,13 @@ Add new fields to the humanizer as you encounter them. Always test against the s
   build's snapshot holds whatever the pipeline produced back then, so site fixes
   made between patches show up as "patch changes". After `make sync`, rebuild the
   old snapshot from HEAD's `reference/XML` with today's scripts (a scratch
-  `git worktree`, plus the old `reference/Source`) before `make changelog`.
+  `git worktree`, plus the old source in `reference/Source.prev`) before `make changelog`.
   `sync_patch.sh` syncs `reference/Source` too now; it used to skip it.
+- **The previous patch's game source is kept in `reference/Source.prev/`** (gitignored,
+  its build id in `Source.prev/BUILD`). `sync_patch.sh` rotates it only when the Steam
+  build id changes. Mohawk fixes things in code that leave no XML trace (1.0.85750's
+  "Fixed Sentinel effects being applied twice"); diff `Source.prev` against `Source`
+  to explain those. 1.0.85750 itself has no previous copy: it overwrote 1.0.85345's.
 - **Mods folder (`reference/XML/Mods/`) is excluded from the repo** to keep size down. The pipeline only reads from `reference/XML/Infos/`.
 - **`reference/Graphics/` and `reference/Source/`** are excluded too (binary game assets, Unity controllers).
 - **Cognomen tracker OCR — the OCR is reliable; don't blame Tesseract.** On a real F5 capture Tesseract.js read **every digit correctly** (17/17 scoring stats, zero number errors). What looks "garbled" is *gutter noise*, not bad text: bullet glyphs (●) become `e`/`eo`/`®`/`¢`, the left UI rail bleeds in as `J{`/`U`/`|` prefixes, and right-edge game-world text appends junk like `54 C`, `5 in`, `1 Is`. The fix was always in the **parser**, never the image. Don't add OpenCV.js / heavier preprocessing on a hunch — diagnose against a real screenshot first.

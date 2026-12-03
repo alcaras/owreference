@@ -15,18 +15,6 @@ if [[ ! -d "$REF_SRC" ]]; then
   exit 1
 fi
 
-# Source/ is gitignored but read by verify_source_constants.py and every
-# "grep the game source" check, so it has to track the patch too.
-echo "→ syncing $REF_SRC/{XML,Graphics,Source} → $REF_DST/"
-mkdir -p "$REF_DST"
-rsync -a --delete \
-  --exclude '.DS_Store' \
-  --include 'XML/***' \
-  --include 'Graphics/***' \
-  --include 'Source/***' \
-  --exclude '*' \
-  "$REF_SRC/" "$REF_DST/"
-
 # Capture build metadata. The OldWorld.app bundle mtime is frozen at the
 # original 2022 signing date and never tracks content patches, so read the real
 # build from Steam's app manifest instead: `buildid` (monotonic per patch) and
@@ -41,6 +29,34 @@ if [[ -f "$MANIFEST" ]]; then
     UPDATED_AT=$(date -u -r "$LAST_UPDATED" +%Y-%m-%dT%H:%M:%SZ 2>/dev/null || true)
   fi
 fi
+# Keep the outgoing patch's game source before overwriting it. Source/ is
+# gitignored, and a patch fixes things in code that leave no XML trace
+# ("Fixed Sentinel effects being applied twice", 1.0.85750): without the old
+# tree there is nothing to diff. Rotate only when the build id changes, so
+# re-running sync on the same patch keeps the real previous copy.
+PREV_BUILD=""
+if [[ -f "$PATCH_JSON" ]]; then
+  PREV_BUILD=$(grep -o '"buildId"[[:space:]]*:[[:space:]]*"[0-9]*"' "$PATCH_JSON" | grep -o '[0-9]*' | tail -1 || true)
+fi
+if [[ -d "$REF_DST/Source" && -n "$BUILD_ID" && -n "$PREV_BUILD" && "$BUILD_ID" != "$PREV_BUILD" ]]; then
+  echo "→ keeping build $PREV_BUILD's source in $REF_DST/Source.prev/"
+  rm -rf "$REF_DST/Source.prev"
+  cp -a "$REF_DST/Source" "$REF_DST/Source.prev"
+  echo "$PREV_BUILD" > "$REF_DST/Source.prev/BUILD"
+fi
+
+# Source/ is gitignored but read by verify_source_constants.py and every
+# "grep the game source" check, so it has to track the patch too.
+echo "→ syncing $REF_SRC/{XML,Graphics,Source} → $REF_DST/"
+mkdir -p "$REF_DST"
+rsync -a --delete \
+  --exclude '.DS_Store' \
+  --include 'XML/***' \
+  --include 'Graphics/***' \
+  --include 'Source/***' \
+  --exclude '*' \
+  "$REF_SRC/" "$REF_DST/"
+
 # Version = Steam build id when available; fall back to the app-bundle mtime hash.
 if [[ -n "$BUILD_ID" ]]; then
   VERSION="$BUILD_ID"
