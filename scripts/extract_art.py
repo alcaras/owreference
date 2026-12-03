@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import re
+import os
 import sys
 from pathlib import Path
 
@@ -26,7 +27,9 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parent.parent
 IMG = ROOT / "public" / "img"
 XML_INFOS = ROOT / "reference" / "XML" / "Infos"
-DEFAULT_INSTALL = Path.home() / "Library/Application Support/Steam/steamapps/common/Old World"
+DEFAULT_INSTALL = Path(os.environ["OW_INSTALL"]) if os.environ.get("OW_INSTALL") else (
+    Path("C:/Program Files (x86)/Steam/steamapps/common/Old World") if sys.platform == "win32"
+    else Path.home() / "Library/Application Support/Steam/steamapps/common/Old World")
 
 # Routing table: (regex on sprite name) → (output dir, slug-from-match)
 # Regexes match against the Sprite m_Name as-found in the bundle.
@@ -94,7 +97,10 @@ def route(name: str, table=None) -> tuple[str, str, bool] | None:
 
 
 def asset_files(install: Path) -> list[Path]:
+    # macOS app bundle, else the Windows/Linux Unity layout (OldWorld_Data/).
     data = install / "OldWorld.app" / "Contents" / "Resources" / "Data"
+    if not data.is_dir():
+        data = install / "OldWorld_Data"
     if not data.is_dir():
         sys.exit(f"✗ Game data dir not found: {data}")
     files: list[Path] = []

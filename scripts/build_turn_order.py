@@ -43,7 +43,7 @@ SEQUENCES = {
     'player':            ('Player.cs',    r'public virtual void doTurn\(\)',             17203),
     'player_process':    ('Player.cs',    r'protected virtual void processTurn\(\)',     16824),
     'player_yields':     ('Player.cs',    r'protected virtual void processYields\(\)',   17014),
-    'player_units':      ('Player.cs',    r'protected virtual void doUnitsTurn\(\)',     17004),
+    'player_units':      ('Game.cs',      r'public virtual void doTurnUnits\(PlayerType ePlayer\)', 3350),
     'player_characters': ('Player.cs',    r'protected virtual void doCharactersTurn\(\)', 17125),
     'tile':              ('Tile.cs',      r'public virtual void doTurn\(\)',             11046),
     'tile_player':       ('Tile.cs',      r'public virtual void doPlayerTurn\(\)',       11597),
@@ -56,12 +56,14 @@ SEQUENCES = {
 }
 
 # processTurn's body was split into helpers (patch 26433529): yields, units and
-# characters each moved into their own function. They are spliced back into
+# characters each moved into their own function. 1.0.85750 moved the unit loop
+# again, to Game.doTurnUnits(player), so allied-moved units tick for the player
+# controlling them. They are spliced back into
 # player_process in call order, and their steps keep the player_process labels
 # and nesting rules, so the page reads as one sequence as before.
 INLINE = {
     ('player_process', 'processYields'):    'player_yields',
-    ('player_process', 'doUnitsTurn'):      'player_units',
+    ('player_process', 'doTurnUnits'):      'player_units',   # game().doTurnUnits(player), 1.0.85750
     ('player_process', 'doCharactersTurn'): 'player_characters',
 }
 LABEL_SEQ = {child: parent for (parent, _), child in INLINE.items()}
@@ -71,7 +73,7 @@ LABEL_SEQ = {child: parent for (parent, _), child in INLINE.items()}
 NEST_RULES = [
     ('game',           'doTurn',       r'pLoopTile',                'tile'),
     ('game',           'doTurn',       r'tribe\(',                  'tribe'),
-    ('player_process', 'doTurn',       r'unit\(',                   'unit'),
+    ('player_process', 'doTurn',       r'unit\(|pLoopUnit',         'unit'),
     ('player_process', 'doTurn',       r'pLoopCharacter|pLeader',   'character'),
     ('player_process', 'doPlayerTurn', r'city\(',                   'city'),
     ('player_process', 'doPlayerTurn', r'pLoopTile',                'tile_player'),
@@ -327,7 +329,11 @@ LABELS = {
         'units'),
     'player_process:doTurn': (
         'Units process',
-        'Each of your units takes its upkeep turn, covering wake checks, timers, work, healing and XP, in the per-unit sequence below.',
+        'Each unit you control takes its upkeep turn, covering wake checks, timers, work, healing and XP, in the per-unit sequence below. An ally\'s unit you moved last turn processes on your turn.',
+        'units'),
+    'player_process:setAlliedPlayerMoved': (
+        'Borrowed allied units return',
+        'An allied unit you moved last turn goes back to its owner once it has processed, so you keep control of it for one turn.',
         'units'),
     'player_process:makeDead': (
         'Doomed characters may die',

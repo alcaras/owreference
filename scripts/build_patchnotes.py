@@ -109,7 +109,8 @@ def note_signals(text: str) -> tuple[set[str], set[str]]:
 def record_signals(rec: dict) -> tuple[str | None, set[str], set[str]]:
     """(entity phrase for substring-match, proper-noun value words, numbers)."""
     ent = rec["entity"].split(" · ")[0].strip().lower()
-    phrase = ent if (ent and ent not in GENERIC_ENTITY and ent != rec["file"].rstrip("s")) else None
+    phrase = ent if (ent and ent not in GENERIC_ENTITY and ent not in STOP
+                     and ent != rec["file"].rstrip("s")) else None
     value = rec["detail"].split(":", 1)[1] if ":" in rec["detail"] else rec["detail"]
     return phrase, _caps(value), set(re.findall(r"\d{2,}", rec["detail"]))
 
@@ -148,7 +149,7 @@ def baseline_snapshot(build_id: str) -> Path | None:
 def load_existing() -> list[dict]:
     if OUT.exists():
         try:
-            return json.loads(OUT.read_text())
+            return json.loads(OUT.read_text(encoding="utf-8"))
         except Exception:
             return []
     return []
@@ -170,7 +171,7 @@ def main() -> int:
         return 1
 
     try:
-        patch = json.loads(PATCH_JSON.read_text())
+        patch = json.loads(PATCH_JSON.read_text(encoding="utf-8"))
         parsed["buildId"] = patch.get("buildId") or patch.get("version") or ""
         parsed["syncedAt"] = patch.get("syncedAt", "")
     except Exception:

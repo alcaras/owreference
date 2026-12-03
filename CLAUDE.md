@@ -34,6 +34,15 @@ make check      scripts/check_links.py    → no broken internal links / unresol
 make contrast   scripts/audit_contrast.mjs→ WCAG AA text contrast on the built site (headless Chrome)
 ```
 
+**Windows** (patch 1.0.85750 ran there): no `make`/`rsync` in Git Bash. Mirror
+`<Steam>/steamapps/common/Old World/Reference/{XML,Source,Graphics}` with `robocopy /MIR`,
+write `data/patch.json` from `appmanifest_597180.acf` by hand, and run each `$(PYTHON)`
+line of a Makefile target with `~/.venvs/owreference/Scripts/python.exe`, stdin closed
+(`</dev/null`) and `PYTHONUTF8=1` (the default cp1252 codec breaks bare `read_text()`).
+`extract_art.py` finds `OldWorld_Data/`. Set `git config core.fileMode false` (the Mac
+checkout's 755 bits otherwise mark every XML modified). The Mac lockfile lacks
+`@rollup/rollup-win32-x64-msvc`: `npm install --no-save` it at the installed rollup version.
+
 Setup: `make install`. Python runs from a uv venv at `~/.venvs/owreference` (pinned
 3.14, `requirements.txt`) that the Makefile picks up as `$(PYTHON)`; a Homebrew Python
 upgrade once stripped PyYAML from bare `python3`, and `build_data.py` then silently
@@ -328,7 +337,8 @@ Add new fields to the humanizer as you encounter them. Always test against the s
   (`getPlayerOpinionCouncil` and the Tribe/Religion/Family variants), rounded out
   to 5. Consumers: `build_council.py`, `build_jobs.py`, `build_stat_scaling.py`,
   and the ×△ markers on `/council`, `/jobs`, `/stat-scaling`. Grand Vizier's seat
-  lives in `council-btt.xml`.
+  lives in `council.xml` (gated `EVENTPACK_SCANDAL`) since 1.0.85750, which deleted
+  `council-btt.xml`; the builders still read both names, so either layout works.
 - **Tribe-kill camp acceleration is GONE (1.0.84658).** `Unit.makeDead` used to cut
   the countdown of the dead unit's nearest tribe settlement to `(turns*4)/5` while
   it was >4 (the "7→5 jump"). That block was removed with no replacement —

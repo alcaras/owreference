@@ -3244,12 +3244,16 @@
 	<Entry>
 		<zType>TRAIT_FORMER_REGENT</zType>
 		<GenderedName>GENDERED_TEXT_TRAIT_FORMER_REGENT</GenderedName>
+		<bRegent>1</bRegent>
 		<aiRating>
 			<Pair>
 				<zIndex>RATING_WISDOM</zIndex>
 				<iValue>1</iValue>
 			</Pair>
 		</aiRating>
+		<aeTraitReplaces>
+			<zValue>TRAIT_REGENT</zValue>
+		</aeTraitReplaces>
 	</Entry>
 	<Entry>
 		<zType>TRAIT_USURPER</zType>
@@ -3257,6 +3261,9 @@
 		<iOpinionFamily>-20</iOpinionFamily>
 		<bEncyclopedia>0</bEncyclopedia>
 		<bSuccessionBypass>1</bSuccessionBypass>
+		<aeTraitReplaces>
+			<zValue>TRAIT_REGENT</zValue>
+		</aeTraitReplaces>
 	</Entry>
 	<Entry>
 		<zType>TRAIT_RIGHTFUL_HEIR</zType>
@@ -3291,6 +3298,7 @@
 		<iRemoveTurns>4</iRemoveTurns>
 		<iXPTurn>20</iXPTurn>
 		<bDisplay>1</bDisplay>
+		<bRemoveDeath>1</bRemoveDeath>
 		<LeaderEffectPlayer>EFFECTPLAYER_TRAIT_MOURNING</LeaderEffectPlayer>
 	</Entry>
 	<Entry>

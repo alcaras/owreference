@@ -23,6 +23,7 @@
 		<iLookAtSubject comment="The camera looks at this Subject when the option is chosen."/>
 		<bKeepOpen comment="If set to 1 (true), selecting this option will not close the event popup"/>
 		<bMainMenu comment="If set to 1 (true), selecting this option will exit the current game and return to the main menu."/>
+		<bNoFogOfWar comment="If set to 1 (true), selecting this option removes the fog of war for all players"/>
 		<bHidePrereqs comment="If set to 1 (true), the option text will not display certain prereqs that made this option selectable."/>
 		<bHideInvalid comment="If set to 1 (true), the option will be hidden if invalid (and doesn't invalidate the event)."/>
 		<bFutureEvents comment="If set to 1 (true), this Event will display a generic message hinting that it could lead to future events."/>
@@ -48,6 +49,7 @@
 		<iLookAtSubject/>
 		<bKeepOpen/>
 		<bMainMenu/>
+		<bNoFogOfWar/>
 		<bHidePrereqs/>
 		<bHideInvalid/>
 		<bFutureEvents/>
@@ -18843,6 +18845,7 @@
 		<aeBonuses>
 			<zValue/>
 			<zValue>BONUS_EVENTOPTION_BATTLEFIELD_PROMOTION_PROMOTE</zValue>
+			<zValue>BONUS_MONEY_LOSS_TINY</zValue>
 		</aeBonuses>
 	</Entry>
 	<Entry>
@@ -18858,6 +18861,7 @@
 		<zType>EVENTOPTION_BATTLEFIELD_PROMOTION_DECLINE</zType>
 		<Text>TEXT_EVENTOPTION_BATTLEFIELD_PROMOTION_DECLINE</Text>
 		<aeBonuses>
+			<zValue/>
 			<zValue/>
 			<zValue>BONUS_DISCONTENT_GAIN_MINIMAL</zValue>
 		</aeBonuses>
@@ -41329,7 +41333,6 @@
 		<zType>EVENTOPTION_UNHAPPY_PEASANTS_BLESSED</zType>
 		<Text>TEXT_EVENTOPTION_UNHAPPY_PEASANTS_BLESSED</Text>
 		<aeBonuses>
-			<zValue/>
 			<zValue>BONUS_HAPPINESS_UP</zValue>
 		</aeBonuses>
 		<LeaderSubject>SUBJECT_BLESSED</LeaderSubject>
@@ -54684,15 +54687,6 @@
 		</aeBonuses>
 	</Entry>
 	<Entry>
-		<zType>EVENTOPTION_RELATIONSHIP_JEALOUS_RAGE_OPTION_0</zType>
-		<Text>TEXT_EVENTOPTION_RELATIONSHIP_JEALOUS_RAGE_OPTION_0</Text>
-		<aeBonuses>
-			<zValue>BONUS_GIVE_TRAIT_EXILED</zValue>
-			<zValue/>
-			<zValue/>
-		</aeBonuses>
-	</Entry>
-	<Entry>
 		<zType>EVENTOPTION_RELATIONSHIP_JEALOUS_RAGE_OPTION_1</zType>
 		<Text>TEXT_EVENTOPTION_RELATIONSHIP_JEALOUS_RAGE_OPTION_1</Text>
 		<aeBonuses>
@@ -59027,9 +59021,9 @@
 			<zValue>BONUS_LEADER_INFLUENCED_BY</zValue>
 		</aeBonuses>
 		<LeaderSubjectAny>
-			<zValue>SUBJECT_COGNOMEN_WARRIOR</zValue>
-			<zValue>SUBJECT_COGNOMEN_BRAVE</zValue>
-			<zValue>SUBJECT_COGNOMEN_VALIANT</zValue>
+			<zValue>SUBJECT_COGNOMEN_VICTORIOUS</zValue>
+			<zValue>SUBJECT_COGNOMEN_LION</zValue>
+			<zValue>SUBJECT_COGNOMEN_INVINCIBLE</zValue>
 		</LeaderSubjectAny>
 	</Entry>
 	<Entry>
@@ -60585,6 +60579,12 @@
 		<bKeepOpen>1</bKeepOpen>
 	</Entry>
 	<Entry>
+		<zType>EVENTOPTION_VICTORY_REVEAL_MAP</zType>
+		<Text>TEXT_EVENTOPTION_REVEAL_MAP</Text>
+		<HelpText>TEXT_EVENTOPTION_REVEAL_MAP_HELP</HelpText>
+		<bNoFogOfWar>1</bNoFogOfWar>
+	</Entry>
+	<Entry>
 		<zType>EVENTOPTION_VICTORY_CONTINUE</zType>
 		<Text>TEXT_EVENTOPTION_VICTORY_CONTINUE</Text>
 		<HelpText>TEXT_EVENTOPTION_VICTORY_CONTINUE_HELP</HelpText>
@@ -60637,6 +60637,12 @@
 		<HelpText>TEXT_EVENTOPTION_LOSS_RECORDS_HELP</HelpText>
 		<OpenTabOverlay>STATS</OpenTabOverlay>
 		<bKeepOpen>1</bKeepOpen>
+	</Entry>
+	<Entry>
+		<zType>EVENTOPTION_LOSS_REVEAL_MAP</zType>
+		<Text>TEXT_EVENTOPTION_REVEAL_MAP</Text>
+		<HelpText>TEXT_EVENTOPTION_REVEAL_MAP_HELP</HelpText>
+		<bNoFogOfWar>1</bNoFogOfWar>
 	</Entry>
 	<Entry>
 		<zType>EVENTOPTION_LOSS_CONTINUE</zType>

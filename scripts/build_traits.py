@@ -185,6 +185,7 @@ UNIT_EXTRA_SCALARS: list[tuple[str, str, str]] = [
     ("iDamagedThemModifier",   "vs damaged targets",             "pct"),
     ("iDamagedUsModifier",     "when damaged",                   "pct"),
     ("iHomeModifier",          "in own territory",               "pct"),
+    ("iHomeAttackModifier",    "Attack from own territory",      "pct"),
     ("iAdjacentSameModifier",  "adjacent to same unit",          "pct"),
     ("iPerLevelAttackModifier","Attack per Level",               "pct"),
     ("iFlankingAttackModifier","Flanking Attack",                "pct"),

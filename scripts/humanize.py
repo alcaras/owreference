@@ -314,7 +314,8 @@ HANDLED_FIELDS: dict[str, set[str]] = {
     },
     "effectUnit": {
         "iPillageYieldModifier", "iFatigueExtra", "aiMilitaryKillYield",
-        "iHomeModifier", "aiUnitTraitModifier", "iFlankingAttackModifier",
+        "iHomeModifier", "iHomeAttackModifier", "aiUnitTraitModifier",
+        "iFlankingAttackModifier",
     },
     "bonus": {
         "aiYieldStockpile", "aiGlobalYields", "aiYields", "aiYieldRate",
@@ -610,6 +611,11 @@ def render_effect_unit(e: ET.Element) -> list[str]:
     hm = e.findtext("iHomeModifier")
     if hm and hm != "0":
         out.append(f"{fmt_decimal(int(hm))}% Strength in own territory")
+    # Attack-only variant (1.0.85750, Sentinel): Unit.cs adds it on the attack
+    # paths when the from-tile is yours, never on defense.
+    ham = e.findtext("iHomeAttackModifier")
+    if ham and ham != "0":
+        out.append(f"{fmt_decimal(int(ham))}% Attack from own territory")
     # Combat strength vs units carrying a trait (Steadfast: +25% vs Tribal)
     for pair in e.findall("aiUnitTraitModifier/Pair"):
         trait = (pair.findtext("zIndex") or "").replace("UNITTRAIT_", "").replace("_", " ").title()

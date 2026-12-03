@@ -25893,6 +25893,7 @@
 		<aeOptions>
 			<zValue>EVENTOPTION_VICTORY_TIMELINE</zValue>
 			<zValue>EVENTOPTION_VICTORY_RECORDS</zValue>
+			<zValue>EVENTOPTION_VICTORY_REVEAL_MAP</zValue>
 			<zValue>EVENTOPTION_VICTORY_CONTINUE</zValue>
 			<zValue>EVENTOPTION_VICTORY_MAIN_MENU</zValue>
 		</aeOptions>
@@ -25924,6 +25925,7 @@
 		<aeOptions>
 			<zValue>EVENTOPTION_VICTORY_TIMELINE</zValue>
 			<zValue>EVENTOPTION_VICTORY_RECORDS</zValue>
+			<zValue>EVENTOPTION_VICTORY_REVEAL_MAP</zValue>
 			<zValue>EVENTOPTION_VICTORY_CONTINUE</zValue>
 			<zValue>EVENTOPTION_VICTORY_MAIN_MENU</zValue>
 		</aeOptions>
@@ -25955,6 +25957,7 @@
 		<aeOptions>
 			<zValue>EVENTOPTION_VICTORY_TIMELINE</zValue>
 			<zValue>EVENTOPTION_VICTORY_RECORDS</zValue>
+			<zValue>EVENTOPTION_VICTORY_REVEAL_MAP</zValue>
 			<zValue>EVENTOPTION_VICTORY_CONTINUE</zValue>
 			<zValue>EVENTOPTION_VICTORY_MAIN_MENU</zValue>
 		</aeOptions>
@@ -25986,6 +25989,7 @@
 		<aeOptions>
 			<zValue>EVENTOPTION_VICTORY_TIMELINE</zValue>
 			<zValue>EVENTOPTION_VICTORY_RECORDS</zValue>
+			<zValue>EVENTOPTION_VICTORY_REVEAL_MAP</zValue>
 			<zValue>EVENTOPTION_VICTORY_CONTINUE</zValue>
 			<zValue>EVENTOPTION_VICTORY_MAIN_MENU</zValue>
 		</aeOptions>
@@ -26017,6 +26021,7 @@
 		<aeOptions>
 			<zValue>EVENTOPTION_VICTORY_TIMELINE</zValue>
 			<zValue>EVENTOPTION_VICTORY_RECORDS</zValue>
+			<zValue>EVENTOPTION_VICTORY_REVEAL_MAP</zValue>
 			<zValue>EVENTOPTION_VICTORY_CONTINUE</zValue>
 			<zValue>EVENTOPTION_VICTORY_MAIN_MENU</zValue>
 		</aeOptions>
@@ -26041,6 +26046,7 @@
 		<aeOptions>
 			<zValue>EVENTOPTION_VICTORY_TIMELINE</zValue>
 			<zValue>EVENTOPTION_VICTORY_RECORDS</zValue>
+			<zValue>EVENTOPTION_VICTORY_REVEAL_MAP</zValue>
 			<zValue>EVENTOPTION_VICTORY_CONTINUE</zValue>
 			<zValue>EVENTOPTION_VICTORY_MAIN_MENU</zValue>
 		</aeOptions>
@@ -26066,6 +26072,7 @@
 		<aeOptions>
 			<zValue>EVENTOPTION_VICTORY_TIMELINE</zValue>
 			<zValue>EVENTOPTION_VICTORY_RECORDS</zValue>
+			<zValue>EVENTOPTION_VICTORY_REVEAL_MAP</zValue>
 			<zValue>EVENTOPTION_VICTORY_CONTINUE</zValue>
 			<zValue>EVENTOPTION_VICTORY_MAIN_MENU</zValue>
 		</aeOptions>
@@ -26091,6 +26098,7 @@
 		<aeOptions>
 			<zValue>EVENTOPTION_VICTORY_TIMELINE</zValue>
 			<zValue>EVENTOPTION_VICTORY_RECORDS</zValue>
+			<zValue>EVENTOPTION_VICTORY_REVEAL_MAP</zValue>
 			<zValue>EVENTOPTION_VICTORY_CONTINUE</zValue>
 			<zValue>EVENTOPTION_VICTORY_MAIN_MENU</zValue>
 		</aeOptions>
@@ -26116,6 +26124,7 @@
 		<aeOptions>
 			<zValue>EVENTOPTION_VICTORY_TIMELINE</zValue>
 			<zValue>EVENTOPTION_VICTORY_RECORDS</zValue>
+			<zValue>EVENTOPTION_VICTORY_REVEAL_MAP</zValue>
 			<zValue>EVENTOPTION_VICTORY_CONTINUE</zValue>
 			<zValue>EVENTOPTION_VICTORY_MAIN_MENU</zValue>
 		</aeOptions>
@@ -26141,6 +26150,7 @@
 		<aeOptions>
 			<zValue>EVENTOPTION_VICTORY_TIMELINE</zValue>
 			<zValue>EVENTOPTION_VICTORY_RECORDS</zValue>
+			<zValue>EVENTOPTION_VICTORY_REVEAL_MAP</zValue>
 			<zValue>EVENTOPTION_VICTORY_CONTINUE</zValue>
 			<zValue>EVENTOPTION_VICTORY_MAIN_MENU</zValue>
 		</aeOptions>
@@ -39190,7 +39200,8 @@
 		<aeOptions>
 			<zValue>EVENTOPTION_RIGHTFUL_HEIR_DEAD_OKAY</zValue>
 		</aeOptions>
-		<Trigger>EVENTTRIGGER_NEW_TURN</Trigger>
+		<Trigger>EVENTTRIGGER_DEATH</Trigger>
+		<iTriggerSubject>1</iTriggerSubject>
 		<iImageSubject>1</iImageSubject>
 		<iImageExtra>2</iImageExtra>
 		<iPriority>8</iPriority>
@@ -59074,6 +59085,9 @@
 		<iLookAtSubject>0</iLookAtSubject>
 		<iWeight>3</iWeight>
 		<iRepeatTurns>-1</iRepeatTurns>
+		<aeEventStoryRepeatTurns>
+			<zValue>EVENTSTORY_CLAIMED_LANDS</zValue>
+		</aeEventStoryRepeatTurns>
 	</Entry>
 	<Entry>
 		<zType>EVENTSTORY_TRAIT_ROUSING_WORDS</zType>
@@ -81452,6 +81466,7 @@
 		<iRepeatTurns>5</iRepeatTurns>
 		<aeEventStoryRepeatTurns>
 			<zValue>EVENTSTORY_TUTOR_BETRAYED</zValue>
+			<zValue>EVENTSTORY_TRUE_INHERITANCE</zValue>
 		</aeEventStoryRepeatTurns>
 	</Entry>
 	<Entry>
@@ -86972,7 +86987,7 @@
 		<iImageSubject>0</iImageSubject>
 		<iWeight>1</iWeight>
 		<iProb>10</iProb>
-		<iRepeatTurns>0</iRepeatTurns>
+		<iRepeatTurns>1</iRepeatTurns>
 		<aiMortalitySkipProb>
 			<Pair>
 				<zIndex>MORTALITY_LONG</zIndex>
@@ -86983,6 +86998,9 @@
 				<iValue>40</iValue>
 			</Pair>
 		</aiMortalitySkipProb>
+		<aeEventStoryRepeatTurns>
+			<zValue>EVENTSTORY_TRUE_INHERITANCE</zValue>
+		</aeEventStoryRepeatTurns>
 	</Entry>
 	<Entry>
 		<zType>EVENTSTORY_BETRAYAL_OF_THE_FAITH</zType>
@@ -87661,6 +87679,7 @@
 		<iRepeatTurns>10</iRepeatTurns>
 		<aeEventStoryRepeatTurns>
 			<zValue>EVENTSTORY_TUTOR_BETRAYED</zValue>
+			<zValue>EVENTSTORY_TRUE_INHERITANCE</zValue>
 		</aeEventStoryRepeatTurns>
 	</Entry>
 	<Entry>
@@ -93679,6 +93698,9 @@
 		<iWeight>1</iWeight>
 		<iRepeatTurns>-1</iRepeatTurns>
 		<bAllOptions>1</bAllOptions>
+		<aeGameOptionInvalid>
+			<zValue>GAMEOPTION_COMPETITIVE_EVENTS</zValue>
+		</aeGameOptionInvalid>
 	</Entry>
 	<Entry>
 		<zType>EVENTSTORY_CULTURE_SOW_DISCORD</zType>
@@ -94402,6 +94424,9 @@
 		<iLookAtSubject>0</iLookAtSubject>
 		<iWeight>2</iWeight>
 		<iRepeatTurns>-1</iRepeatTurns>
+		<aeGameOptionInvalid>
+			<zValue>GAMEOPTION_COMPETITIVE_EVENTS</zValue>
+		</aeGameOptionInvalid>
 	</Entry>
 	<Entry>
 		<zType>EVENTSTORY_CITY_AUTONOMY_EMPRESS</zType>
@@ -95844,6 +95869,9 @@
 		<LawPrereq>LAW_VASSALAGE</LawPrereq>
 		<iWeight>1</iWeight>
 		<iRepeatTurns>-1</iRepeatTurns>
+		<aeGameOptionInvalid>
+			<zValue>GAMEOPTION_COMPETITIVE_EVENTS</zValue>
+		</aeGameOptionInvalid>
 	</Entry>
 	<Entry>
 		<zType>EVENTSTORY_DEMAND_FOR_AUTONOMY</zType>
@@ -95875,6 +95903,9 @@
 		</aeOptions>
 		<iWeight>1</iWeight>
 		<iRepeatTurns>-1</iRepeatTurns>
+		<aeGameOptionInvalid>
+			<zValue>GAMEOPTION_COMPETITIVE_EVENTS</zValue>
+		</aeGameOptionInvalid>
 	</Entry>
 	<Entry>
 		<zType>EVENTSTORY_INDEPENDENT_CITY</zType>
@@ -95909,6 +95940,9 @@
 		</aeOptions>
 		<iWeight>2</iWeight>
 		<iRepeatTurns>-1</iRepeatTurns>
+		<aeGameOptionInvalid>
+			<zValue>GAMEOPTION_COMPETITIVE_EVENTS</zValue>
+		</aeGameOptionInvalid>
 	</Entry>
 	<Entry>
 		<zType>EVENTSTORY_RECLAIMING_CONTROL</zType>
@@ -118121,6 +118155,9 @@
                 <Any>SUBJECT_AMBITION_CLASS_9</Any>
                 <Any>SUBJECT_AMBITION_CLASS_13</Any>
             </Subject>
+            <Subject alias="us">
+            	<Type>SUBJECT_PLAYER_US</Type>
+            </Subject>
 		</Subjects>
 		<EventOptions>
 			<EventOption>
@@ -118131,7 +118168,7 @@
 						<Second>BONUS_ADD_AMBITION</Second>
 					</Pair>
 					<Pair>
-						<First>leader</First>
+						<First>us</First>
 						<Second>BONUS_SCIENCE_GAIN_SMALL</Second>
 			        </Pair>
 				</SubjectBonuses>
@@ -126880,7 +126917,6 @@
 			<zValue/>
 		</aeBonuses>
 		<aeOptions>
-			<zValue>EVENTOPTION_RELATIONSHIP_JEALOUS_RAGE_OPTION_0</zValue>
 			<zValue>EVENTOPTION_RELATIONSHIP_JEALOUS_RAGE_OPTION_1</zValue>
 			<zValue>EVENTOPTION_RELATIONSHIP_JEALOUS_RAGE_OPTION_2</zValue>
 		</aeOptions>
@@ -138602,6 +138638,7 @@
 		<aeOptions>
 			<zValue>EVENTOPTION_VICTORY_TIMELINE</zValue>
 			<zValue>EVENTOPTION_VICTORY_RECORDS</zValue>
+			<zValue>EVENTOPTION_VICTORY_REVEAL_MAP</zValue>
 			<zValue>EVENTOPTION_VICTORY_CONTINUE</zValue>
 			<zValue>EVENTOPTION_VICTORY_MAIN_MENU</zValue>
 		</aeOptions>
@@ -138633,6 +138670,7 @@
 		<aeOptions>
 			<zValue>EVENTOPTION_VICTORY_TIMELINE</zValue>
 			<zValue>EVENTOPTION_VICTORY_RECORDS</zValue>
+			<zValue>EVENTOPTION_VICTORY_REVEAL_MAP</zValue>
 			<zValue>EVENTOPTION_VICTORY_CONTINUE</zValue>
 			<zValue>EVENTOPTION_VICTORY_MAIN_MENU</zValue>
 		</aeOptions>
@@ -138664,6 +138702,7 @@
 		<aeOptions>
 			<zValue>EVENTOPTION_VICTORY_TIMELINE</zValue>
 			<zValue>EVENTOPTION_VICTORY_RECORDS</zValue>
+			<zValue>EVENTOPTION_VICTORY_REVEAL_MAP</zValue>
 			<zValue>EVENTOPTION_VICTORY_CONTINUE</zValue>
 			<zValue>EVENTOPTION_VICTORY_MAIN_MENU</zValue>
 		</aeOptions>
@@ -138695,6 +138734,7 @@
 		<aeOptions>
 			<zValue>EVENTOPTION_VICTORY_TIMELINE</zValue>
 			<zValue>EVENTOPTION_VICTORY_RECORDS</zValue>
+			<zValue>EVENTOPTION_VICTORY_REVEAL_MAP</zValue>
 			<zValue>EVENTOPTION_VICTORY_CONTINUE</zValue>
 			<zValue>EVENTOPTION_VICTORY_MAIN_MENU</zValue>
 		</aeOptions>
@@ -138726,6 +138766,7 @@
 		<aeOptions>
 			<zValue>EVENTOPTION_VICTORY_TIMELINE</zValue>
 			<zValue>EVENTOPTION_VICTORY_RECORDS</zValue>
+			<zValue>EVENTOPTION_VICTORY_REVEAL_MAP</zValue>
 			<zValue>EVENTOPTION_VICTORY_CONTINUE</zValue>
 			<zValue>EVENTOPTION_VICTORY_MAIN_MENU</zValue>
 		</aeOptions>
@@ -138751,6 +138792,7 @@
 		<aeOptions>
 			<zValue>EVENTOPTION_VICTORY_TIMELINE</zValue>
 			<zValue>EVENTOPTION_VICTORY_RECORDS</zValue>
+			<zValue>EVENTOPTION_VICTORY_REVEAL_MAP</zValue>
 			<zValue>EVENTOPTION_VICTORY_CONTINUE</zValue>
 			<zValue>EVENTOPTION_VICTORY_MAIN_MENU</zValue>
 		</aeOptions>
@@ -138775,6 +138817,7 @@
 		<aeOptions>
 			<zValue>EVENTOPTION_LOSS_TIMELINE</zValue>
 			<zValue>EVENTOPTION_LOSS_RECORDS</zValue>
+			<zValue>EVENTOPTION_LOSS_REVEAL_MAP</zValue>
 			<zValue>EVENTOPTION_LOSS_CONTINUE</zValue>
 			<zValue>EVENTOPTION_LOSS_MAIN_MENU</zValue>
 		</aeOptions>

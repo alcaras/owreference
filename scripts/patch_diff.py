@@ -61,6 +61,22 @@ def _pick_id_key(items: list) -> str | None:
     return None
 
 
+def _descend(file: str, prev, cur, out: list) -> bool:
+    """An edited named object inside a list (a law inside a law class inside a
+    law-tier group): diff it as its own entity, so the record names the law and
+    the field that moved, which is what a patch note mentions. False (nothing
+    emitted) when it isn't a named object or the descent finds nothing to say,
+    so the caller keeps its coarse "X updated" line."""
+    if not (isinstance(prev, dict) and isinstance(cur, dict) and _label(cur)):
+        return False
+    sub: list = []
+    _diff_entity(file, _label(cur), prev, cur, sub)
+    if not any(sub):
+        return False
+    out.extend(sub)
+    return True
+
+
 def _diff_entity(file: str, entity: str, p: dict, c: dict, out: list) -> None:
     """Field-level diff of one entity dict → records."""
     for k in sorted(set(p) | set(c)):
@@ -73,6 +89,8 @@ def _diff_entity(file: str, entity: str, p: dict, c: dict, out: list) -> None:
             if len(added) == 1 and len(removed) == 1:
                 # A single value swapped — show before → after (e.g. a cost).
                 la, lb = _short(removed[0]), _short(added[0])
+                if la == lb and _descend(file, removed[0], added[0], out):
+                    continue
                 detail = f"{k}: {la} updated" if la == lb else f"{k}: {la} → {lb}"
                 out.append(_rec(file, entity, "changed", detail))
             else:
@@ -80,6 +98,8 @@ def _diff_entity(file: str, entity: str, p: dict, c: dict, out: list) -> None:
                 add_by = {_short(a): a for a in added}
                 rem_by = {_short(r): r for r in removed}
                 for lbl in sorted(add_by.keys() & rem_by.keys()):
+                    if _descend(file, rem_by[lbl], add_by[lbl], out):
+                        continue
                     out.append(_rec(file, entity, "changed", f"{k}: {lbl} updated"))
                 for lbl in sorted(add_by.keys() - rem_by.keys()):
                     out.append(_rec(file, entity, "added", f"{k}: {lbl}"))
@@ -125,8 +145,8 @@ def diff_dirs(before: Path, after: Path) -> list[dict]:
         if not prev_path.exists():
             continue
         try:
-            prev = json.loads(prev_path.read_text())
-            cur = json.loads(path.read_text())
+            prev = json.loads(prev_path.read_text(encoding="utf-8"))
+            cur = json.loads(path.read_text(encoding="utf-8"))
         except Exception:
             continue
         if prev == cur:

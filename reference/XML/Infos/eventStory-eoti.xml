@@ -1446,7 +1446,7 @@
 		<Subjects>
 			<Subject alias="tamil">
 				<Type>SUBJECT_PLAYER_PEACE_OR_TRUCE</Type>
-				<Extra>SUBJECT_PLAYER_MAURYA</Extra>
+				<Extra>SUBJECT_PLAYER_TAMIL</Extra>
 				<Extra>SUBJECT_PLAYER_MIN_CAUTIOUS</Extra>
 			</Subject>
 			<Subject alias="player">
@@ -2339,8 +2339,23 @@
 	        <Subject alias="huns">
 	            <Type>SUBJECT_TRIBE_HUNS</Type>
 	        </Subject>
+			<Subject alias="hununit">
+				<Type>SUBJECT_UNIT_TRIBE</Type>
+				<Relations>
+					<Relation>
+						<Type>SUBJECTRELATION_TRIBE_SAME</Type>
+						<Target>huns</Target>
+					</Relation>
+				</Relations>
+			</Subject>
 	        <Subject alias="tile">
 	            <Type>SUBJECT_TILE_CLAIMED</Type>
+				<Relations>
+					<Relation>
+						<Type>SUBJECTRELATION_TILE_SAME</Type>
+						<Target>tile</Target>
+					</Relation>
+				</Relations>
 	        </Subject>
 	        <Subject alias="city">
 	            <Type>SUBJECT_CITY_THEM</Type>
@@ -2430,9 +2445,7 @@
 				</LeaderSubjectNotAny>
 	        </EventOption>
 	    </EventOptions>
-	    <Trigger>EVENTTRIGGER_IMPROVEMENT_PILLAGED_TRIBE</Trigger>
-	    <iTriggerSubject>0</iTriggerSubject>
-	    <iTriggerExtra>1</iTriggerExtra>
+	    <Trigger>EVENTTRIGGER_NEW_TURN</Trigger>
 	    <iImageSubject>-1</iImageSubject>
 	    <iLookAtSubject>1</iLookAtSubject>
 	    <iWeight>4</iWeight>
@@ -2718,12 +2731,6 @@
 		<iWeight>1</iWeight>
 		<iProb>100</iProb>
 		<iRepeatTurns>-1</iRepeatTurns>
-		<aiRatingWeight>
-			<Pair>
-				<zIndex>RATING_COURAGE</zIndex>
-				<iValue>1</iValue>
-			</Pair>
-		</aiRatingWeight>
 	</Entry>
 	<Entry> 
 	    <zType>EVENTSTORY_LED_BY_THE_HUNS</zType>
@@ -3308,6 +3315,7 @@
 	    <iTriggerSubject>1</iTriggerSubject>
 	    <iImageSubject>1</iImageSubject>
 	    <iLookAtSubject>1</iLookAtSubject>
+		<iPriority>2</iPriority>
 		<iWeight>1</iWeight>
 	    <iProb>100</iProb>
 	    <iRepeatTurns>-1</iRepeatTurns>
@@ -3654,6 +3662,7 @@
 	    <iProb>100</iProb>
 	    <iRepeatTurns>-1</iRepeatTurns>
 		<bSinglePlayer>1</bSinglePlayer>
+		<bIgnoreTriggerProb>1</bIgnoreTriggerProb>
 	</Entry>
 	<Entry> 
 	    <zType>EVENTSTORY_SHAKHA_SCHOOLS</zType>
@@ -3880,14 +3889,14 @@
 	    <zAudioTrigger>AUDIO_UI_EVENT_CELEBRATION</zAudioTrigger>
 	    <zAuthor>Josh Unsworth</zAuthor>
 	    <Subjects>
-	        <Subject alias="hinduism">
-	            <Type>SUBJECT_RELIGION_HINDUISM</Type>
+			<Subject alias="leader">
+	            <Type>SUBJECT_LEADER_US</Type>
 	        </Subject>
 	        <Subject alias="player">
 	            <Type>SUBJECT_PLAYER_US</Type>
 	        </Subject>
-	        <Subject alias="leader">
-	            <Type>SUBJECT_LEADER_US</Type>
+			<Subject alias="hinduism">
+	            <Type>SUBJECT_RELIGION_HINDUISM</Type>
 	        </Subject>
 	    </Subjects>
 	    <EventOptions>
@@ -3940,14 +3949,14 @@
 	    <zAudioTrigger>AUDIO_UI_EVENT_DARK_REFLECTIONS</zAudioTrigger>
 	    <zAuthor>Josh Unsworth</zAuthor>
 		<Subjects>
-			<Subject alias="hinduism">
-				<Type>SUBJECT_RELIGION_HINDUISM</Type>
+			<Subject alias="leader">
+				<Type>SUBJECT_LEADER_US</Type>
 			</Subject>
 			<Subject alias="player">
 				<Type>SUBJECT_PLAYER_US</Type>
 			</Subject>
-			<Subject alias="leader">
-				<Type>SUBJECT_LEADER_US</Type>
+			<Subject alias="hinduism">
+				<Type>SUBJECT_RELIGION_HINDUISM</Type>
 			</Subject>
 			<Subject alias="opponent">
 				<Type>SUBJECT_NON_LEADER_US</Type>
@@ -4543,6 +4552,7 @@
 	            </SubjectBonuses>
 	        </EventOption>
 	    </EventOptions>
+		<Class>EVENTCLASS_SPECIAL_TRAITS</Class>
 	    <iImageSubject>0</iImageSubject>
 	    <iImageExtra>2</iImageExtra>
 	    <iWeight>1</iWeight>
@@ -8084,6 +8094,7 @@
 	            </SubjectBonuses>
 	        </EventOption>
 	    </EventOptions>
+		<Class>EVENTCLASS_RARE_EVENTS</Class>
 	    <iImageSubject>0</iImageSubject>
 	    <iImageExtra>1</iImageExtra>
 	    <iWeight>6</iWeight>
@@ -8778,7 +8789,6 @@
 		<Trigger>EVENTTRIGGER_NEW_TURN</Trigger>
 		<iImageSubject>-1</iImageSubject>
 		<iWeight>1</iWeight>
-		<iProb>5</iProb>
 	    <iRepeatTurns>-1</iRepeatTurns>
 		<bHidePrereqs>1</bHidePrereqs>
 	    <bAllOptions>1</bAllOptions>
@@ -8893,7 +8903,6 @@
 		<Trigger>EVENTTRIGGER_NEW_TURN</Trigger>
 		<iImageSubject>-1</iImageSubject>
 		<iWeight>1</iWeight>
-		<iProb>5</iProb>
 		<iRepeatTurns>-1</iRepeatTurns>
 		<bHidePrereqs>1</bHidePrereqs>
 		<bAllOptions>1</bAllOptions>
@@ -9008,7 +9017,6 @@
 		<Trigger>EVENTTRIGGER_NEW_TURN</Trigger>
 		<iImageSubject>-1</iImageSubject>
 		<iWeight>1</iWeight>
-		<iProb>5</iProb>
 		<iRepeatTurns>-1</iRepeatTurns>
 		<bHidePrereqs>1</bHidePrereqs>
 		<bAllOptions>1</bAllOptions>
@@ -9643,7 +9651,7 @@
 		<iTriggerSubject>0</iTriggerSubject>
 		<iImageSubject>-1</iImageSubject>
 		<iLookAtSubject>0</iLookAtSubject>
-		<iWeight>1</iWeight>
+		<iWeight>12</iWeight>
 		<iProb>100</iProb>
 		<iRepeatTurns>-1</iRepeatTurns>
 	</Entry>
@@ -10234,6 +10242,9 @@
 	    <iWeight>1</iWeight>
 	    <iProb>100</iProb>
 	    <iRepeatTurns>-1</iRepeatTurns>
+		<aeGameOptionInvalid>
+			<zValue>GAMEOPTION_COMPETITIVE_EVENTS</zValue>
+		</aeGameOptionInvalid>
 	</Entry>
 	<Entry> 
 	    <zType>EVENTSTORY_ELEPHANT_FORMATIONS</zType>
@@ -11676,7 +11687,8 @@
 	    <iLookAtSubject>1</iLookAtSubject>
 		<EventLinkPrereq>EVENTLINK_DISTANT_CLAIMANT</EventLinkPrereq>
 		<aiEventLinkSubjects>
-			<iValue>1</iValue>
+            <iValue>-1</iValue>
+			<iValue>0</iValue>
 		</aiEventLinkSubjects>
 		<iPriority>2</iPriority>
 	    <iWeight>1</iWeight>
@@ -11736,7 +11748,8 @@
 		<iLookAtSubject>1</iLookAtSubject>
 		<EventLinkPrereq>EVENTLINK_DISTANT_CLAIMANT</EventLinkPrereq>
 		<aiEventLinkSubjects>
-			<iValue>1</iValue>
+			<iValue>-1</iValue>
+			<iValue>0</iValue>
 		</aiEventLinkSubjects>
 		<iPriority>1</iPriority>
 		<iWeight>1</iWeight>
@@ -12166,6 +12179,7 @@
 	    <iTriggerSubject>0</iTriggerSubject>
 	    <iImageSubject>0</iImageSubject>
 	    <iLookAtSubject>1</iLookAtSubject>
+		<iPriority>2</iPriority>
 	    <iWeight>1</iWeight>
 	    <iProb>100</iProb>
 	    <iRepeatTurns>-1</iRepeatTurns>

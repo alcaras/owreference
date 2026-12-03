@@ -1603,6 +1603,32 @@
 		<ko>link(CONCEPT_RELIGION) {0_source} 보유 도시</ko>
 	</Entry>
 	<Entry>
+		<zType>TEXT_HELPTEXT_EFFECT_CITY_SOURCE_EFFECT_CITY</zType>
+		<en-US>City Effect</en-US>
+		<es>Efecto de la ciudad</es>
+		<de>Stadteffekt</de>
+		<fr>Effets de cité</fr>
+		<ja>都市効果</ja>
+		<zh-TW>城市效果</zh-TW>
+		<ru>Эффект города</ru>
+		<zh-CN>城市效果</zh-CN>
+		<pt-BR>Efeito da cidade</pt-BR>
+		<ko>도시 효과</ko>
+	</Entry>
+	<Entry>
+		<zType>TEXT_HELPTEXT_EFFECT_CITY_SOURCE_EFFECT_PLAYER</zType>
+		<en-US>Player Effect</en-US>
+		<es>Efecto del jugador</es>
+		<de>Spielereffekt</de>
+		<fr>Offre de joueur</fr>
+		<ja>プレイヤー効果</ja>
+		<zh-TW>玩家效果</zh-TW>
+		<ru>Эффект игрока</ru>
+		<zh-CN>玩家效果</zh-CN>
+		<pt-BR>Efeito do jogador</pt-BR>
+		<ko>플레이어 효과</ko>
+	</Entry>
+	<Entry>
 		<zType>TEXT_HELPTEXT_LINK_CONNECTED</zType>
 		<en-US>{0_icon}{true_1: Connected}</en-US>
 		<es>{0_icon}{true_1: conectado/a}</es>
@@ -3944,45 +3970,6 @@ Se você completar nove outras ambições, uma ambição nacional sempre será o
 		<zh-CN>回合计时：{0}</zh-CN>
 		<pt-BR>Contador de turno: {0}</pt-BR>
 		<ko>턴 시간 제한: {0}</ko>
-	</Entry>
-	<Entry>
-		<zType>TEXT_HELPTEXT_TURN_TIMER_BASE</zType>
-		<en-US>Time per turn: {0}</en-US>
-		<es>Tiempo por turno: {0}</es>
-		<de>Zeit pro Zug: {0}</de>
-		<fr>Temps par tour : {0}</fr>
-		<ja>ターン毎の時間：{0}</ja>
-		<zh-TW>每回合時間：{0}</zh-TW>
-		<ru>Времени на ход: {0}</ru>
-		<zh-CN>每回合时间：{0}</zh-CN>
-		<pt-BR>Tempo por turno: {0}</pt-BR>
-		<ko>턴당 시간: {0}</ko>
-	</Entry>
-	<Entry>
-		<zType>TEXT_HELPTEXT_TURN_TIMER_PER_CITY</zType>
-		<en-US>+{0_seconds} seconds per City</en-US>
-		<es> +{0} segundos por ciudad</es>
-		<de>+{0} Sekunden pro Stadt</de>
-		<fr>+{0} secondes par cité</fr>
-		<ja>都市毎に+{0}秒</ja>
-		<zh-TW>每城市 +{0}秒</zh-TW>
-		<ru>+{0} сек. за каждый город</ru>
-		<zh-CN>每城市 +{0}秒</zh-CN>
-		<pt-BR>+{0_seconds} segundos por cidade</pt-BR>
-		<ko>도시당 +{0_seconds}</ko>
-	</Entry>
-	<Entry>
-		<zType>TEXT_HELPTEXT_TURN_TIMER_PER_UNIT</zType>
-		<en-US>+{0_seconds} seconds per Unit</en-US>
-		<es> +{0} segundos por unidad</es>
-		<de>+{0} Sekunden pro Einheit</de>
-		<fr>+{0} secondes par unité</fr>
-		<ja>ユニット毎に+{0}秒</ja>
-		<zh-TW>每單位 +{0}秒</zh-TW>
-		<ru>+{0} сек. за каждого юнита</ru>
-		<zh-CN>每单位 +{0}秒</zh-CN>
-		<pt-BR>+{0_seconds} segundos por unidade</pt-BR>
-		<ko>유닛당 +{0_seconds}</ko>
 	</Entry>
 	<Entry>
 		<zType>TEXT_HELPTEXT_WIDGET_MENU_TIMER_SETTINGS</zType>
@@ -9331,7 +9318,7 @@ If you have researched the link(TECH_PORTCULLIS) technology and you have an avai
 Un {lowercase:link(COUNCIL_SPYMASTER)} tiene misiones de {lowercase:link(MISSION_INFILTRATE)}, {lowercase:link(MISSION_STEAL_RESEARCH)} y {lowercase:link(MISSION_ASSASSINATE)}, entre otras.		
 	
 Si has investigado la tecnología link(TECH_PORTCULLIS) y tienes un candidato disponible en tu corte con el rasgo link(TRAIT_TACTICIAN_ARCHETYPE), link(TRAIT_SCHEMER_ARCHETYPE), o link(TRAIT_SCHOLAR_ARCHETYPE), entonces puedes nombrar {lowercase:link(COUNCIL_SPYMASTER,1)} usando el icono del ojo brillante  icon(COUNCIL_SPYMASTER) en la parte superior derecha de la pantalla.</es>
-		<de>{choice_GS:Euer:Eure} link(COUNCIL_SPYMASTER,{choice_GS:M:F}) kann geheime Missionen durchführen! Wenn Ihr {choice_GS:dessen:deren} Porträt oben rechts auswählt, werden alle verfügbaren Aktionen im unteren Menü angezeigt.
+		<de>Euer link(COUNCIL_SPYMASTER) kann geheime Missionen durchführen! Wenn Ihr dessen Porträt oben rechts auswählt, werden alle verfügbaren Aktionen im unteren Menü angezeigt.
 
 link(COUNCIL_SPYMASTER,2) können Missionen wie „link(MISSION_INFILTRATE)“, „link(MISSION_STEAL_RESEARCH)“, „link(MISSION_ASSASSINATE)“ und mehr durchführen!		
 	
@@ -9384,7 +9371,7 @@ If you have researched the link(TECH_SPOKED_WHEEL) technology and you have an av
 Un {lowercase:link(COUNCIL_CHANCELLOR)} puede dar {lowercase:link(MISSION_FAMILY_GIFT)} para mejorar las relaciones con tus {lowercase:link(CONCEPT_FAMILY,2)} poderosas, disminuir el  {YIELD_DISCONTENT}link(YIELD_DISCONTENT) con la misión de {lowercase:link(MISSION_PACIFY_CITY)}, e incluso {lowercase:link(MISSION_IMPRISON)} a los personajes problemáticos.
 	
 Si has investigado la tecnología link(TECH_SPOKED_WHEEL) y tienes un candidato disponible en tu corte con los rasgos link(TRAIT_ZEALOT_ARCHETYPE), link(TRAIT_JUDGE_ARCHETYPE) o link(TRAIT_BUILDER_ARCHETYPE), entonces puedes nombrar {lowercase:link(COUNCIL_CHANCELLOR,1)} usando el icono de la pluma brillante  icon(COUNCIL_CHANCELLOR) en la parte superior derecha de la pantalla.</es>
-		<de>{choice_GC:Euer:Eure} link(COUNCIL_CHANCELLOR,{choice_GC:M:F}) kann spezielle Missionen durchführen, die Euch helfen, Euer Reich zu verwalten. Wenn Ihr {choice_GC:dessen:deren} Porträt oben rechts auswählt, werden alle verfügbaren Aktionen im unteren Menü angezeigt.
+		<de>Euer link(COUNCIL_CHANCELLOR) kann spezielle Missionen durchführen, die Euch helfen, Euer Reich zu verwalten. Wenn Ihr dessen Porträt oben rechts auswählt, werden alle verfügbaren Aktionen im unteren Menü angezeigt.
 
 link(COUNCIL_CHANCELLOR,2) können eine link(MISSION_FAMILY_GIFT), um die Beziehungen zu den mächtigen link(CONCEPT_FAMILY,2) zu verbessern, die {YIELD_DISCONTENT}link(YIELD_DISCONTENT) von Städten mit der Mission „link(MISSION_PACIFY_CITY)“ senken und sogar Charaktere {lowercase:link(MISSION_IMPRISON)}, die Euch lästig sind!
 	
@@ -9433,7 +9420,7 @@ Once you have researched the link(TECH_ARISTOCRACY) technology and you have an a
 		<es>Puedes usar a tu {lowercase:link(COUNCIL_AMBASSADOR)} para llevar a cabo misiones diplomáticas. Selecciona el retrato de tu {lowercase:link(COUNCIL_AMBASSADOR)} en la parte superior derecha y verás las acciones disponibles en el panel inferior. Un {lowercase:link(COUNCIL_AMBASSADOR)} puede firmar la {lowercase:link(DIPLOMACY_PEACE)} con {lowercase:link(CONCEPT_NATION,2)} y {lowercase:link(CONCEPT_TRIBE,2)}, crear una {lowercase:link(MISSION_TRADE_MISSION)}, ofrecer y exigir tributo, entre otras cosas.	
 	
 Una vez hayas investigado la tecnología link(TECH_ARISTOCRACY) y tengas un candidato disponible con los rasgos de link(TRAIT_ORATOR_ARCHETYPE), link(TRAIT_DIPLOMAT_ARCHETYPE) o link(TRAIT_COMMANDER_ARCHETYPE), entonces puedes nombrar {lowercase:link(COUNCIL_AMBASSADOR,1)} usando el icono de pergamino brillante  icon(COUNCIL_AMBASSADOR) en la parte superior derecha de la pantalla.</es>
-		<de>{choice_GA:Euer:Eure} link(COUNCIL_AMBASSADOR,{choice_GA:M:F}) kann diplomatische Missionen durchführen. Wenn Ihr {choice_GA:dessen:deren} Porträt oben rechts auswählt, werden alle verfügbaren Aktionen im unteren Menü angezeigt. link(COUNCIL_AMBASSADOR,2) können mit link(CONCEPT_NATION,2) und link(CONCEPT_TRIBE,4) link(DIPLOMACY_PEACE) schließen, eine link(MISSION_TRADE_MISSION) durchführen, Tribute anbieten und einfordern und vieles mehr!	
+		<de>Euer link(COUNCIL_AMBASSADOR) kann diplomatische Missionen durchführen. Wenn Ihr dessen Porträt oben rechts auswählt, werden alle verfügbaren Aktionen im unteren Menü angezeigt. link(COUNCIL_AMBASSADOR,2) können mit link(CONCEPT_NATION,2) und link(CONCEPT_TRIBE,4) link(DIPLOMACY_PEACE) schließen, eine link(MISSION_TRADE_MISSION) durchführen, Tribute anbieten und einfordern und vieles mehr!	
 	
 Wenn die Technologie „link(TECH_ARISTOCRACY)“ erforscht wurde und ein geeigneter Kandidat, also ein link(TRAIT_ORATOR_ARCHETYPE), link(TRAIT_DIPLOMAT_ARCHETYPE), oder link(TRAIT_COMMANDER_ARCHETYPE), am Hofe verfügbar ist, dann könnt Ihr diesen mit dem leuchtenden  icon(COUNCIL_AMBASSADOR) Schriftrollen-Symbol rechts oben zum link(COUNCIL_AMBASSADOR) ernennen.</de>
 		<fr>Vous pouvez utiliser votre link(COUNCIL_AMBASSADOR) pour effectuer des missions diplomatiques. Sélectionnez simplement le portrait de votre link(COUNCIL_AMBASSADOR) dans le coin supérieur droit pour afficher ses actions possibles dans le panneau en dessous. Un link(COUNCIL_AMBASSADOR) peut faire la link(DIPLOMACY_PEACE) avec les link(CONCEPT_NATION,2) ou les link(CONCEPT_TRIBE,2), créer une link(MISSION_TRADE_MISSION), offrir ou exiger un tribut, et plus encore !	
@@ -11687,16 +11674,16 @@ O atacante não recebe nenhum dano de contra-ataque ao realizar um ataque de fla
 	</Entry>
 	<Entry>
 		<zType>TEXT_HELPTEXT_LINK_HELP_LEGACY</zType>
-		<en-US>Complete ten link(CONCEPT_AMBITION,2) and Legacies to win link(VICTORY_AMBITION,1). When the Leader dies, all the current link(CONCEPT_AMBITION,2) become Legacies, which must be completed in int(LEGACY_MAX_TURNS) Turns. Failing to finish a Legacy will reduce link(CONCEPT_LEGITIMACY).</en-US>
-		<es>Completa diez link(CONCEPT_AMBITION,2) y legados para obtener link(VICTORY_AMBITION,1). Cuando muere un líder, sus link(CONCEPT_AMBITION,2) actuales se convierten en legados, que habrá que completar en int(LEGACY_MAX_TURNS) turnos. Si no se consigue completar un legado, se perderá link(CONCEPT_LEGITIMACY).</es>
-		<de>Wenn Ihr zehn link(CONCEPT_AMBITION,2) und Vermächtnisse erreicht, gewinnt Ihr mit einem link(VICTORY_AMBITION). Wenn das Oberhaupt stirbt, werden alle aktuellen link(CONCEPT_AMBITION,2) zu Vermächtnissen, die innerhalb von int(LEGACY_MAX_TURNS) Zügen abgeschlossen werden müssen. Wenn ein Vermächtnis nicht vollendet wird, verringert das die link(CONCEPT_LEGITIMACY).</de>
-		<fr>Terminez dix link(CONCEPT_AMBITION,2) et héritages pour obtenir link(VICTORY_AMBITION,1). Quand le souverain meurt, toutes ses link(CONCEPT_AMBITION,2) actuelles deviennent des héritages qui doivent être accomplis en int(LEGACY_MAX_TURNS) tours. Ne pas réussir à terminer un héritage diminuera votre link(CONCEPT_LEGITIMACY).</fr>
-		<ja>10個の野望・遺産を達成し、link(VICTORY_AMBITION,1)を目指しましょう。指導者が死亡すると、その指導者が掲げていた全てのlink(CONCEPT_AMBITION,2)は遺産となります。そして、遺産はint(LEGACY_MAX_TURNS)ターン内に達成しなければいけません。遺産の達成に失敗すると、link(CONCEPT_LEGITIMACY)が減少してしまいます。</ja>
-		<zh-TW>完成十個link(CONCEPT_AMBITION,2)和遺產以透過link(VICTORY_AMBITION,1)獲勝。領袖駕崩時，目前所有link(CONCEPT_AMBITION,2)都會變成遺產，必須在int(LEGACY_MAX_TURNS)個回合內完成。未能完成遺產會使link(CONCEPT_LEGITIMACY)降低。</zh-TW>
-		<ru>Реализуйте десять {lowercase:link(CONCEPT_AMBITION,7)} и наследий, чтобы одержать {lowercase:link(VICTORY_AMBITION,3)}. Когда лидер умирает, все текущие {lowercase:link(CONCEPT_AMBITION,6)} становятся наследиями, которые необходимо реализовать в течение определенного количества ходов (int(LEGACY_MAX_TURNS)). В случае неудачи, каждое нереализованное наследие будет снижать {lowercase:link(CONCEPT_LEGITIMACY,3)}.</ru>
-		<zh-CN>完成十个link(CONCEPT_AMBITION,2)和遗产以透过link(VICTORY_AMBITION,1)获胜。领袖驾崩时，目前所有link(CONCEPT_AMBITION,2)都会变成遗产，必须在int(LEGACY_MAX_TURNS)个回合内完成。未能完成遗产会使link(CONCEPT_LEGITIMACY)降低。</zh-CN>
-		<pt-BR>Complete dez link(CONCEPT_AMBITION,2) e legados para ganhar por uma link(VICTORY_AMBITION,2). Quando o líder morre, todas as link(CONCEPT_AMBITION,2) em curso se tornam legados que devem ser completados em int(LEGACY_MAX_TURNS) turnos. Falhar em completar um legado irá reduzir a link(CONCEPT_LEGITIMACY).</pt-BR>
-		<ko>link(VICTORY_AMBITION,1)를 쟁취하려면 link(CONCEPT_AMBITION,2) 10개와 유지 2개를 달성하십시오. 지도자가 사망하면 그때까지 있었던 link(CONCEPT_AMBITION,2)은 유지로 변경되며, 유지는 int(LEGACY_MAX_TURNS)턴 안에 달성해야 합니다. 유지를 이루지 못하면 link(CONCEPT_LEGITIMACY)이 떨어집니다.</ko>
+		<en-US>Complete ten link(CONCEPT_AMBITION,2) and Legacies to win link(VICTORY_AMBITION,1). When the Leader changes, all the current link(CONCEPT_AMBITION,2) become Legacies, which must be completed in int(LEGACY_MAX_TURNS) Turns. Failing to finish a Legacy will reduce link(CONCEPT_LEGITIMACY).</en-US>
+		<es>Completa diez link(CONCEPT_AMBITION,2) y legados para obtener link(VICTORY_AMBITION,1). Cuando se produce un cambio de líder, sus link(CONCEPT_AMBITION,2) actuales se convierten en legados, que habrá que completar en int(LEGACY_MAX_TURNS) turnos. Si no se consigue completar un legado, se perderá link(CONCEPT_LEGITIMACY).</es>
+		<de>Wenn Ihr zehn link(CONCEPT_AMBITION,2) und Vermächtnisse erreicht, gewinnt Ihr mit einem link(VICTORY_AMBITION). Wenn das Oberhaupt ausgewechselt wird, werden alle aktuellen link(CONCEPT_AMBITION,2) zu Vermächtnissen, die innerhalb von int(LEGACY_MAX_TURNS) Zügen abgeschlossen werden müssen. Wenn ein Vermächtnis nicht vollendet wird, verringert das die link(CONCEPT_LEGITIMACY).</de>
+		<fr>Terminez dix link(CONCEPT_AMBITION,2) et héritages pour obtenir link(VICTORY_AMBITION,1) Quand le souverain meurt, toutes ses link(CONCEPT_AMBITION,2) actuelles deviennent des héritages qui doivent être accomplis en int(LEGACY_MAX_TURNS) tours. Ne pas réussir à terminer un héritage diminuera votre link(CONCEPT_LEGITIMACY).</fr>
+		<ja>10個の野望・遺産を達成し、link(VICTORY_AMBITION,1)を目指しましょう。指導者が変わると、その指導者が掲げていた全てのlink(CONCEPT_AMBITION,2)は遺産となります。そして、遺産はint(LEGACY_MAX_TURNS)ターン内に達成しなければいけません。遺産の達成に失敗すると、link(CONCEPT_LEGITIMACY)が減少してしまいます。</ja>
+		<zh-TW>完成十個link(CONCEPT_AMBITION,2)和遺產，透過link(VICTORY_AMBITION,1)獲勝。領袖變更時，目前所有link(CONCEPT_AMBITION,2)都會變成遺產，必須在 int(LEGACY_MAX_TURNS) 個回合內完成。未能完成遺產會使link(CONCEPT_LEGITIMACY)降低。</zh-TW>
+		<ru>Реализуйте десять {lowercase:link(CONCEPT_AMBITION,7)} и наследий, чтобы одержать {lowercase:link(VICTORY_AMBITION,3)}. При смене лидера все текущие {lowercase:link(CONCEPT_AMBITION,6)} становятся наследиями, которые необходимо реализовать в течение определённого количества ходов (int(LEGACY_MAX_TURNS)). В случае неудачи каждое нереализованное наследие будет снижать {lowercase:link(CONCEPT_LEGITIMACY,3)}.</ru>
+		<zh-CN>完成十个link(CONCEPT_AMBITION,2)和遗产，通过link(VICTORY_AMBITION,1)获胜。领袖变更时，目前所有link(CONCEPT_AMBITION,2)都会变成遗产，必须在 int(LEGACY_MAX_TURNS) 个回合内完成。未能完成遗产会使link(CONCEPT_LEGITIMACY)降低。</zh-CN>
+		<pt-BR>Complete dez link(CONCEPT_AMBITION,2) e legados para ganhar por uma link(VICTORY_AMBITION,2). Quando o líder for alterado, todas as link(CONCEPT_AMBITION,2) em curso se tornam legados que devem ser completados em int(LEGACY_MAX_TURNS) turnos. Falhar em completar um legado irá reduzir a link(CONCEPT_LEGITIMACY).</pt-BR>
+		<ko>link(VICTORY_AMBITION,1)를 쟁취하려면 link(CONCEPT_AMBITION,2)과 유지를 합해 10개를 달성하십시오. 지도자가 바뀌면 현재 진행 중인 link(CONCEPT_AMBITION,2)은 모두 유지로 변경되며, 유지는 int(LEGACY_MAX_TURNS)턴 안에 달성해야 합니다. 유지를 이루지 못하면 link(CONCEPT_LEGITIMACY)이 떨어집니다.</ko>
 	</Entry>
 	<Entry>
 		<zType>TEXT_HELPTEXT_HELP_TRIBE</zType>
@@ -14204,6 +14191,32 @@ Cidades estrangeiras na sua rede de comércio produzem {YIELD_MONEY}link(YIELD_M
 교역망에 포함된 타국 도시(link(CONCEPT_PEACE_PLAYER) 협정 필요)에서 매 턴 {YIELD_MONEY}link(YIELD_MONEY)이 생산됩니다.</ko>
 	</Entry>
 	<Entry>
+		<zType>TEXT_HELPTEXT_LINK_HELP_NEXT_TRADE_OUTPOST</zType>
+		<en-US>Will develop into {0,1_player} City in {1_turns} {2_turnScale}</en-US>
+		<es>Se convertirá en la ciudad de {0,1_player} en {1_turns} {2_turnScale}</es>
+		<de>Wird in {1_turns} {2_turnScale} zu einer Stadt {0,1_player}</de>
+		<fr>Deviendra une ville {0,7_player} dans {1_turns} {2_turnScale}</fr>
+		<ja>{1_turns}{2_turnScale}で{0,1_player}の都市に発展</ja>
+		<zh-TW>會在 {1_turns} {2_turnScale}之後發展為{0,1_player}城市</zh-TW>
+		<ru>Превратится в город {0,1_player} через {1_turns} {2_turnScale}</ru>
+		<zh-CN>会在 {1_turns} {2_turnScale}之后发展为{0,1_player}城市</zh-CN>
+		<pt-BR>Passará a ser uma cidade {0,6_player} em {1_turns} {2_turnScale}</pt-BR>
+		<ko>{1_turns}{2_turnScale} 뒤 {0,1_player} 도시로 발전</ko>
+	</Entry>
+	<Entry>
+		<zType>TEXT_HELPTEXT_LINK_HELP_LUXURY_NON_MAP</zType>
+		<en-US>Luxuries can also come from the following non-map sources:</en-US>
+		<es>Los artículos de lujo también pueden obtenerse de las siguientes fuentes ajenas al mapa:</es>
+		<de>Luxusgüter können auch folgenden Nicht-Karten-Quellen entspringen:</de>
+		<fr>Les ressources de luxe peuvent également venir d'autres sources qui ne sont pas sur la carte.</fr>
+		<ja>贅沢品は以下のマップ上の資源以外からも入手可能:</ja>
+		<zh-TW>奢侈品也會來自以下非地圖來源：</zh-TW>
+		<ru>Предметы роскоши можно также получить из следующих источников за пределами карты:</ru>
+		<zh-CN>奢侈品也会来自以下非地图来源：</zh-CN>
+		<pt-BR>Luxos também podem vir das seguintes fontes fora do mapa:</pt-BR>
+		<ko>사치품은 다음과 같이 맵 이외의 출처에서도 얻을 수 있습니다:</ko>
+	</Entry>
+	<Entry>
 		<zType>TEXT_HELPTEXT_OPINION_TRADE_OUTPOST</zType>
 		<en-US>{0_opinion}: link(CONCEPT_TRADE_OUTPOST,2) with Our link(CONCEPT_SETTLEMENT,2)</en-US>
 		<es>{0_opinion}: link(CONCEPT_TRADE_OUTPOST,2) con nuestros link(CONCEPT_SETTLEMENT,2)</es>
@@ -15964,6 +15977,19 @@ Segure [{0_key}] para ver as ZDC das unidades.</pt-BR>
 		<zh-CN>需要邻近专家：{0_link}</zh-CN>
 		<pt-BR>Requere especialista adjacente: {0_link}</pt-BR>
 		<ko>필요 인접 전문직: {0_link}</ko>
+	</Entry>
+	<Entry>
+		<zType>TEXT_HELPTEXT_IMPROVEMENT_VALID_ADJACENT_IMPROVEMENTS</zType>
+		<en-US>Allows {LIST,2} to be built on adjacent tiles</en-US>
+		<es>Permite la construcción de {LIST,2} en casillas adyacentes</es>
+		<de>Erlaubt, dass Folgendes auf angrenzenden Felden gebaut werden kann: {LIST,2}</de>
+		<fr>Permet de construire {LIST,2} sur des cases adjacentes</fr>
+		<ja>隣接するタイル上に{LIST,2}を建設可能</ja>
+		<zh-TW>讓{LIST,2}可以建造在鄰近圖塊上</zh-TW>
+		<ru>Позволяет возводить {LIST,3} на соседних клетках</ru>
+		<zh-CN>让{LIST,2}可以建造在邻近图块上</zh-CN>
+		<pt-BR>Permite a construção de {LIST,2} nas casas adjacentes</pt-BR>
+		<ko>인접 타일에 {LIST,2} 건설 가능</ko>
 	</Entry>
 	<Entry>
 		<zType>TEXT_HELPTEXT_IMPROVEMENT_REQUIRES_CITY_IMPROVEMENT_COUNT</zType>
@@ -24129,29 +24155,29 @@ link(CONCEPT_WEAKNESS)</zh-TW>
 	</Entry>
 	<Entry>
 		<zType>TEXT_HELPTEXT_BONUS_JOIN_COURTIER_GENDER</zType>
-		<en-US>New Courtier: {0_courtier}</en-US>
-		<es>Nuevo miembro de la corte: {0_courtier}</es>
-		<de>Neues Hofmitglied: {0_courtier}</de>
-		<fr>Nouveau courtisan : {0_courtier}</fr>
-		<ja>新しい廷臣：{0_courtier}</ja>
-		<zh-TW>新朝臣：{0_courtier}</zh-TW>
-		<ru>Новый придворный: {0_courtier}</ru>
-		<zh-CN>新朝臣：{0_courtier}</zh-CN>
-		<pt-BR>Novo membro da corte: {0_courtier}</pt-BR>
-		<ko>신하 증정: {0_courtier}</ko>
+		<en-US>New Courtier: {0_courtier}{true_1: (x{1_number})}</en-US>
+		<es>Nuevo miembro de la corte: {0_courtier}{true_1: (x{1_number})}</es>
+		<de>Neuer Höfling: {0_courtier}{true_1: (x{1_number})}</de>
+		<fr>Nouv. courtisan(e) : {0_courtier}{true_1: (x{1_number})}</fr>
+		<ja>新しい廷臣：{0_courtier}{true_1: (x{1_number})人}</ja>
+		<zh-TW>新朝臣：{0_courtier}{true_1: (x{1_number})}</zh-TW>
+		<ru>Новый придворный: {0_courtier}{true_1: (x{1_number})}</ru>
+		<zh-CN>新朝臣：{0_courtier}{true_1: (x{1_number})}</zh-CN>
+		<pt-BR>Novo membro da corte: {0_courtier}{true_1: (x{1_number})}</pt-BR>
+		<ko>신규 신하: {0_courtier}{true_1: (x{1_number})}</ko>
 	</Entry>
 	<Entry>
 		<zType>TEXT_HELPTEXT_BONUS_JOIN_COURTIER_OTHER</zType>
-		<en-US>New Courtier: {0,1_player} {1_courtier}</en-US>
-		<es>Nuevo miembro de la corte: {1_courtier} de {0_player}</es>
-		<de>Neues Hofmitglied: {1_courtier} {0,8_player}</de>
-		<fr>Nouveau courtisan : {1_courtier} {0,2_player}</fr>
-		<ja>新しい廷臣：{0,1_player}の{1_courtier}</ja>
-		<zh-TW>新朝臣：{0,1_player}{1_courtier}</zh-TW>
-		<ru>Новый придворный: {1_courtier} из {0,1_player}</ru>
-		<zh-CN>新朝臣：{0,1_player}{1_courtier}</zh-CN>
-		<pt-BR>Novo membro da corte: {1_courtier} {0,6_player}</pt-BR>
-		<ko>신하 증정: {0,1_player} {1_courtier}</ko>
+		<en-US>New Courtier: {0,1_player} {1_courtier}{true_2: (x{2_number})}</en-US>
+		<es>Nuevo miembro de la corte: {0,1_player} {1_courtier}{true_2: (x{2_number})}</es>
+		<de>Neuer Höfling: {1_courtier} {0,1_player}{true_2: (x{2_number})}</de>
+		<fr>Nouv. courtisan(e) : {0,1_player} {1_courtier}{true_2: (x{2_number})}</fr>
+		<ja>新しい廷臣：{0,1_player}の{1_courtier}{true_2: (x{2_number})}</ja>
+		<zh-TW>新朝臣：{0,1_player} {1_courtier}{true_2: (x{2_number})}</zh-TW>
+		<ru>Новый придворный: {1_courtier}{true_2: (x{2_number})} из {0,1_player}</ru>
+		<zh-CN>新朝臣：{0,1_player} {1_courtier}{true_2: (x{2_number})}</zh-CN>
+		<pt-BR>Novo membro da corte: {1_courtier} {0,1_player}{true_2: (x{2_number})}</pt-BR>
+		<ko>신규 신하: {0,1_player} {1_courtier}{true_2: (x{2_number})}</ko>
 	</Entry>
 	<Entry>
 		<zType>TEXT_HELPTEXT_BONUS_MAKE_COURTIER</zType>
